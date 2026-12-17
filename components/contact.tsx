@@ -36,7 +36,7 @@ export function Contact() {
       </div>
       <div className="container-shell footer-base">
         <span>James “Mills” Paquin</span>
-        <span>Knoxville, Tennessee</span>
+        <span>Nashville, TN</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

@@ -66,7 +66,7 @@ export function Hero() {
           />
           <figcaption>
             <span>James “Mills” Paquin</span>
-            <span>Knoxville, Tennessee</span>
+            <span>Nashville, TN</span>
           </figcaption>
         </motion.figure>
       </div>
