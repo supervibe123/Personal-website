@@ -23,8 +23,7 @@ export function SelectedWork() {
             </div>
             <p>
               Sales reps needed a faster way to find customer accounts near upcoming games. I built
-              EventFlow in Microsoft Power Apps so reps can choose a league, select games, and open
-              the corresponding set of nearby sales opportunities.
+              EventFlow in Microsoft Power Apps so reps can select games across five leagues (MLB, NBA, NFL, NHL, and NCAA) and generate call lists for nearby prospects.
             </p>
           </div>
 
@@ -39,7 +38,7 @@ export function SelectedWork() {
             </div>
             <div role="listitem">
               <strong>Nightly</strong>
-              <span>ESPN schedule refreshes through Make.com and Power Automate</span>
+              <span>ESPN REST API imports through Make.com and Power Automate, replacing manual entry</span>
             </div>
           </div>
 
@@ -67,23 +66,21 @@ export function SelectedWork() {
         <div className="project-grid">
           <article className="project-copy arsenal-copy" id="arsenal">
             <div>
-              <p className="eyebrow">Collaborative product · Active development</p>
-              <h3>Arsenal Solutions</h3>
+              <p className="eyebrow">Founder · July 2026 to present</p>
+              <h3>Steadhall</h3>
             </div>
             <div className="arsenal-project-details">
               <p>
-                Operations software for local government that helps small public organizations
-                assign ownership, move reviews and approvals forward, manage recurring work, and
-                keep clear completion records.
+                Steadhall builds records and continuity software for city and county offices. I built an OpenAI drafting workflow with state-source citations and human review, shipped a Claude-powered assistant, and am pursuing municipal pilots to test demand for paid software.
               </p>
               <p className="project-meta">TypeScript · React · Cloudflare Workers · D1</p>
               <a
                 className="project-note"
-                href="https://arsenalsolutions.net"
+                href="https://steadhall.us"
                 rel="noreferrer"
                 target="_blank"
               >
-                Explore Arsenal Solutions <ExternalLink aria-hidden="true" />
+                Explore Steadhall <ExternalLink aria-hidden="true" />
               </a>
             </div>
           </article>

@@ -35,8 +35,8 @@ export function Contact() {
         </div>
       </div>
       <div className="container-shell footer-base">
-        <span>James “Mills” Paquin</span>
-        <span>Nashville, TN</span>
+        <span>{profile.name}</span>
+        <span>{profile.location}</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

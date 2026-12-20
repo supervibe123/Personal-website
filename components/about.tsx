@@ -1,24 +1,12 @@
 const skills = [
-  { label: "Data", value: "SQL, Dataverse, Excel, predictive modeling" },
-  { label: "Applications & automation", value: "Power Apps, Power Automate, Make.com, API integration" },
-  {
-    label: "APIs & integrations",
-    value:
-      "U.S. Census Geocoding API, Google Maps API, ESPN API, OpenRouter API, Open-Meteo API, Telegram Bot API",
-  },
-  {
-    label: "Development",
-    value:
-      "Python, R, RStudio, JavaScript, Flask, T-SQL, Microsoft SQL Server, SQLite, database management, Git & GitHub",
-  },
-  {
-    label: "AI & agents",
-    value: "Claude Code, OpenAI Codex, GPT tools, Whisper, Edge TTS, OpenRouter, agentic workflows",
-  },
-  {
-    label: "Business platforms",
-    value: "Shopify, SAP, HubSpot, Asana, Microsoft Teams, CoStar, Crexi",
-  },
+  { label: "Analytics", value: "SQL, Microsoft Excel, RStudio, predictive modeling, market research, CoStar, Crexi" },
+  { label: "Systems", value: "Requirements analysis, workflow design, data modeling, data validation, regression testing" },
+  { label: "Development", value: "TypeScript, React, Node.js, Git, GitHub Actions (CI/CD), Playwright, Codex" },
+  { label: "Cloudflare", value: "Workers, D1, Durable Objects, Workers AI, Access, Tunnel, DNS, Wrangler" },
+  { label: "AI & agents", value: "OpenAI Responses API, Anthropic Claude API, GrokBot/OpenBot agent workflows, MCP tools" },
+  { label: "Integrations", value: "Power Platform, Dataverse, Make.com, REST, JSON, OAuth 2.0, Telnyx WebSockets, webhooks" },
+  { label: "Email delivery", value: "SMTP2GO, Resend, Cloudflare Email Routing, SPF, DKIM, DMARC" },
+  { label: "Prototyping", value: "Cloudflare R2, Queues and Workflows, local LLMs with Ollama" },
 ];
 
 export function About() {
@@ -28,23 +16,32 @@ export function About() {
         <div>
           <p className="eyebrow">Education & credentials</p>
           <h2>University of Tennessee, Knoxville</h2>
+          <p>Haslam College of Business</p>
           <p className="degree-copy">
-            B.S. in Business Administration · Business Analytics concentration · Expected May 2027
+            B.S. in Business Administration · Business Analytics major · International Business collateral · Expected May 2027
           </p>
         </div>
 
         <dl className="education-facts">
           <div>
             <dt>GPA</dt>
-            <dd>3.49 overall · 4.0 in-major</dd>
+            <dd>3.5 cumulative · 4.0 in-major</dd>
           </div>
           <div>
             <dt>Study abroad</dt>
             <dd>John Cabot University · Rome, Italy · Spring 2026</dd>
           </div>
           <div>
-            <dt>Leadership & service</dt>
-            <dd>Pi Kappa Phi · Volunteer Impact Academy</dd>
+            <dt>Certification</dt>
+            <dd>Bloomberg Finance Fundamentals · November 2025</dd>
+          </div>
+          <div>
+            <dt>Volunteer Impact Academy</dt>
+            <dd>Scholarship recipient since August 2023. Completed 85+ service hours, including MLK Jr. Days of Service and the Catalyst Program.</dd>
+          </div>
+          <div>
+            <dt>Pi Kappa Phi Fraternity</dt>
+            <dd>Member since August 2023. Helped organize chapter events and volunteered on community service projects.</dd>
           </div>
         </dl>
 

@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
 import { assetPath } from "@/lib/asset-path";
+import { profile } from "@/lib/content";
 
 const HeroDataField = dynamic(
   () => import("@/components/hero-data-field").then((module) => module.HeroDataField),
@@ -32,7 +33,7 @@ export function Hero() {
           <p className="eyebrow">Business Analytics · University of Tennessee · May 2027</p>
           <h1>I build practical data tools and automated workflows.</h1>
           <p className="hero-intro">
-            I’m James “Mills” Paquin, a University of Tennessee student working across analytics,
+            I’m {profile.name}, a University of Tennessee student working across analytics,
             automation, and application development. My experience includes Power Apps, SQL,
             Python, API integrations, and predictive modeling.
           </p>
@@ -43,7 +44,7 @@ export function Hero() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href={assetPath("/assets/James-Mills-Paquin-Resume.pdf")} download>
+              <a href={assetPath(profile.resume)} download>
                 Download résumé <ArrowUpRight aria-hidden="true" />
               </a>
             </Button>
@@ -65,8 +66,8 @@ export function Hero() {
             width={951}
           />
           <figcaption>
-            <span>James “Mills” Paquin</span>
-            <span>Nashville, TN</span>
+            <span>{profile.name}</span>
+            <span>{profile.location}</span>
           </figcaption>
         </motion.figure>
       </div>

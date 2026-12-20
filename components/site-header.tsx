@@ -49,9 +49,9 @@ export function SiteHeader() {
     <header className="site-header">
       <ScrollProgress />
       <div className="container-shell flex h-18 items-center justify-between gap-6">
-        <a className="brand-mark" href="#top" aria-label="Mills Paquin, home">
+        <a className="brand-mark" href="#top" aria-label="James Mills Paquin, home">
           <span>MP</span>
-          <span className="hidden sm:inline">Mills Paquin</span>
+          <span className="hidden sm:inline">James Mills Paquin</span>
         </a>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
@@ -80,7 +80,7 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent side="right">
             <SheetHeader>
-              <SheetTitle>James “Mills” Paquin</SheetTitle>
+              <SheetTitle>James Mills Paquin</SheetTitle>
               <SheetDescription className="sr-only">
                 Navigate the portfolio or download Mills Paquin’s résumé.
               </SheetDescription>

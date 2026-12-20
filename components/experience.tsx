@@ -14,7 +14,7 @@ export function Experience() {
             <article className="experience-row" key={item.company}>
               <div>
                 <h3>{item.company}</h3>
-                <p>{item.role}</p>
+                <p>{item.role} · {item.location}</p>
               </div>
               <p className="experience-detail">{item.summary}</p>
               <p className="experience-period">{item.period}</p>
@@ -27,7 +27,7 @@ export function Experience() {
           <div>
             {additionalExperience.map((item) => (
               <p key={item.company}>
-                <strong>{item.company}</strong> — {item.summary}
+                <strong>{item.company}</strong> · {item.role} · {item.location} · {item.period}. {item.summary}
               </p>
             ))}
           </div>

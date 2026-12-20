@@ -19,7 +19,7 @@ const newsreader = Newsreader({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const siteTitle = "Mills Paquin | Business Analytics & Automation";
+const siteTitle = "James Mills Paquin | Business Analytics & Automation";
 const socialDescription =
   "Selected work across analytics, automation, and application development.";
 const socialCard = {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: siteTitle,
   description:
-    "Portfolio of James ‘Mills’ Paquin, a University of Tennessee Business Analytics student building data applications, automated workflows, and decision-support tools.",
+    "Portfolio of James Mills Paquin, a University of Tennessee Business Analytics student building data applications, automated workflows, and decision-support tools.",
   keywords: [
     "Mills Paquin",
     "business analytics",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     description: socialDescription,
     type: "website",
     url: assetPath("/"),
-    siteName: "Mills Paquin",
+    siteName: "James Mills Paquin",
     images: [socialCard],
   },
   twitter: {

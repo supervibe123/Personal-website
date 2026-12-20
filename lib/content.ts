@@ -76,6 +76,7 @@ export type SkillCategory = {
 export const profile = {
   name: "James Mills Paquin",
   preferredName: "Mills Paquin",
+  location: "Franklin, TN",
   email: "mills.paquin@gmail.com",
   linkedin: "https://www.linkedin.com/in/j-mills-paquin-18b337172",
   resume: "/assets/James-Mills-Paquin-Resume.pdf",
@@ -85,8 +86,8 @@ export const hero: HeroContent = {
   eyebrow: "Business Analytics student · University of Tennessee · May 2027",
   headline: "I build practical data tools and automated workflows.",
   introduction:
-    "I’m James “Mills” Paquin, a University of Tennessee student working across analytics, automation, and application development. My experience includes Power Apps, SQL, Python, API integrations, and predictive modeling.",
-  location: "Franklin and Knoxville, Tennessee",
+    "I’m James Mills Paquin, a University of Tennessee student working across analytics, automation, and application development. My experience includes Power Apps, SQL, Python, API integrations, and predictive modeling.",
+  location: profile.location,
   focus: "Analytics · automation · application development",
   primaryAction: {
     label: "View selected work",
@@ -199,29 +200,29 @@ export const internships: Experience[] = [
   },
   {
     company: "Chief Litigation Counsel Association",
-    role: "Data Analytics, AI & Research Intern",
+    role: "Summer Intern",
     period: "May–August 2025",
     location: "Nashville, Tennessee",
     summary:
-      "Built a standardized Excel system for membership tracking and analyzed 500+ leadership records to identify recruitment targets.",
+      "Screened 500+ records by revenue, industry, and location using Excel, LinkedIn, and AI. Standardized membership tracking in Excel and validated prospect contact data before outreach.",
     focus: ["Excel systems", "Research", "Data validation"],
   },
   {
     company: "Kurtz Auction & Realty",
-    role: "Data, AI & Real Estate Intern",
+    role: "Summer Intern",
     period: "July–August 2024",
     location: "Owensboro, Kentucky",
     summary:
-      "Used voice recognition and live spreadsheet validation to maintain bid accuracy during auctions, and conducted market research on 50+ properties.",
+      "Assessed 50+ properties using Excel, Zillow, and GPT tools. Recorded live auction bids with 100% accuracy using speech recognition and manual spreadsheet checks. Monitored bidder activity on LoopNet and AuctionZip and helped market listings.",
     focus: ["Market research", "Live data validation", "Property analysis"],
   },
   {
     company: "Legacy Franchise Concepts",
-    role: "Data & Commercial Real Estate Intern",
+    role: "Summer Intern",
     period: "May–July 2024",
     location: "Atlanta, Georgia",
     summary:
-      "Built site-performance models and a decision-support location database using Excel, CoStar, and Crexi.",
+      "Built predictive models to rank franchise locations by expected return. Used CoStar and Crexi data in Excel to compare sites by local income and proximity to anchor retailers.",
     focus: ["Predictive modeling", "Site selection", "Commercial real estate"],
   },
 ];
@@ -229,11 +230,11 @@ export const internships: Experience[] = [
 export const additionalExperience: Experience[] = [
   {
     company: "University of Tennessee Rec Sports",
-    role: "Part-time Associate · Head Official",
-    period: "August 2024–Present",
+    role: "Part-time Associate",
+    period: "August 2024–December 2026",
     location: "Knoxville, Tennessee",
     summary:
-      "Head official for 50+ intramural games; mentor new officials and lead pregame briefings.",
+      "Served as head official for 50+ intramural games, led pregame briefings, and mentored new officials.",
     focus: ["Leadership", "Communication", "Team accountability"],
   },
   {
@@ -242,7 +243,7 @@ export const additionalExperience: Experience[] = [
     period: "May 2019–August 2023",
     location: "Brownsville, Kentucky",
     summary:
-      "Supported seasonal operations, equipment maintenance, safety, and process improvements.",
+      "Pruned grapevines, maintained the grounds, and serviced vineyard equipment.",
     focus: ["Operations", "Safety", "Process improvement"],
   },
 ];
@@ -256,7 +257,7 @@ export const education = {
   graduation: "Expected May 2027",
   location: "Knoxville, Tennessee",
   gpa: {
-    overall: "3.49 / 4.0",
+    overall: "3.5 / 4.0",
     inMajor: "4.0 / 4.0",
   },
   studyAbroad: {
@@ -278,7 +279,7 @@ export const leadership: LeadershipItem[] = [
     role: "Member · Scholarship recipient",
     period: "August 2023–Present",
     summary:
-      "Completed 75+ community service hours, including MLK Jr. Days of Service and the Catalyst Program.",
+      "Completed 85+ community service hours, including MLK Jr. Days of Service and the Catalyst Program.",
   },
   {
     organization: "Pi Kappa Phi Fraternity",
