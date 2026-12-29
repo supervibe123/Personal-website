@@ -1314,7 +1314,7 @@
 
   .project {
     display: grid;
-    grid-template-columns: minmax(4.5rem, 0.22fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-columns: minmax(5.5rem, 0.22fr) minmax(0, 1.3fr) minmax(0, 1fr);
     border-bottom: 1px solid;
     transition: background-color 280ms ease, color 280ms ease;
   }
@@ -1461,7 +1461,7 @@
     }
 
     .project {
-      grid-template-columns: minmax(4rem, 0.18fr) minmax(0, 1fr);
+      grid-template-columns: minmax(5.5rem, 0.18fr) minmax(0, 1fr);
     }
 
     .project-body {
@@ -2094,5 +2094,122 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .project-index {
+    padding-inline: clamp(0.45rem, 1vw, 1rem);
+  }
+
+  .project-index .label {
+    font-size: clamp(0.55rem, 0.76vw, 0.75rem);
+    letter-spacing: 0.04em;
+  }
+
+  .work-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+    border-bottom: 1px solid;
+  }
+
+  .work-plot, .work-note {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: var(--gutter);
+  }
+
+  .work-note {
+    border-left: 1px solid;
+  }
+
+  .work-note strong {
+    font: 900 clamp(4rem, 7.5vw, 8rem)/0.95 var(--font-display);
+    text-transform: uppercase;
+  }
+
+  .plot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: clamp(1.2rem, 2.1vw, 2.2rem);
+  }
+
+  .plot-row b, .campaign-table td {
+    font: 800 clamp(1.6rem, 2.7vw, 3rem)/1.1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .accuracy-track {
+    margin-top: 0.4rem;
+    border: 1px solid;
+  }
+
+  .accuracy-track div {
+    height: clamp(1rem, 2vw, 2rem);
+    background: currentColor;
+  }
+
+  .work-plot input {
+    width: 100%;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  .campaign-table {
+    width: 100%;
+    text-align: right;
+  }
+
+  .campaign-table caption, .campaign-table th:first-child {
+    text-align: left;
+  }
+
+  .campaign-table caption {
+    margin-bottom: 1rem;
+  }
+
+  .campaign-table tr {
+    border-bottom: 1px solid;
+  }
+
+  .campaign-table th, .campaign-table td {
+    padding-block: 0.55rem;
+  }
+
+  .campaign-table tbody th {
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    font-weight: 400;
+  }
+
+  .call-example summary {
+    padding: var(--cell);
+    cursor: pointer;
+    border-bottom: 1px solid;
+  }
+
+  .call-example summary:hover {
+    background: var(--ink);
+    color: var(--field);
+  }
+
+  @media (max-width: 64rem) {
+    .work-figure {
+      grid-template-columns: 1fr;
+    }
+
+    .work-note {
+      border-left: 0;
+      border-top: 1px solid;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .project-index {
+      padding-inline: var(--cell);
+    }
   }
 }

@@ -224,7 +224,7 @@ export const internships: Experience[] = [
     period: "May–July 2024",
     location: "Atlanta, Georgia",
     summary:
-      "Built predictive models to rank franchise locations by expected return. Used CoStar and Crexi data in Excel to compare sites by local income and proximity to anchor retailers.",
+      "Which franchise locations offered the strongest expected return? I brought CoStar and Crexi data into Excel, compared local income and distance to anchor retailers, and built predictive models to rank candidate sites.",
     focus: ["Predictive modeling", "Site selection", "Commercial real estate"],
   },
 ];

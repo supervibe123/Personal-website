@@ -2,7 +2,7 @@ import { ArrowUpRight, LockKeyhole } from "lucide-react";
 
 import { FitText } from "@/components/fit-text";
 import { LogoBrandsShowcase } from "@/components/logo-brands-showcase";
-import { WorldCupScene } from "@/components/world-cup-scene";
+import { PortfolioStudies } from "@/components/portfolio-studies";
 import { logoBrandsCase, profile } from "@/lib/content";
 
 // Bar heights are typographic composition, not data; the chart says so.
@@ -54,7 +54,7 @@ export function SelectedWork() {
       <div className="section-bar">
         <span className="label">02</span>
         <h2 className="label">Selected work</h2>
-        <span className="label">04 entries</span>
+        <span className="label">08 entries</span>
       </div>
 
       <BarWordmark />
@@ -164,9 +164,11 @@ export function SelectedWork() {
         </div>
       </article>
 
+      <PortfolioStudies />
+
       <article className="project reveal">
         <div className="project-index">
-          <span className="label">№ 03</span>
+          <span className="label">№ 08</span>
           <span className="label">Personal</span>
         </div>
         <div className="project-title">
@@ -186,26 +188,6 @@ export function SelectedWork() {
           </a>
         </div>
       </article>
-
-      <article className="project reveal">
-        <div className="project-index">
-          <span className="label">№ 04</span>
-          <span className="label">Concept</span>
-        </div>
-        <div className="project-title">
-          <h3>World Cup 2026 Forecast</h3>
-          <p className="label">Interface concept · June 2026</p>
-        </div>
-        <div className="project-body">
-          <p className="body-copy">
-            An interface concept for comparing match forecasts, model confidence, and scenario
-            changes in one focused workspace.
-          </p>
-          <p className="label">Data visualization · Product design</p>
-        </div>
-      </article>
-
-      <WorldCupScene />
     </section>
   );
 }
