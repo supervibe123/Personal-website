@@ -79,12 +79,12 @@ export function Hero() {
         <div className="hero-intro">
           <p className="label">Business Analytics · University of Tennessee · May 2027</p>
           <p className="hero-lede">
-            I build practical <em>data tools</em> and automated workflows.
+            I connect <em>AI and data</em> to the tools teams already use.
           </p>
           <p className="hero-body">
-            I’m {profile.name}, a University of Tennessee student working across analytics,
-            automation, and application development. My experience includes Power Apps, SQL,
-            Python, API integrations, and predictive modeling.
+            I’m {profile.name}, a Business Analytics student pursuing a career in AI solutions
+            architecture. I’ve built systems that turn live sports schedules into sales call lists
+            and help city staff draft policies with citations they can check.
           </p>
         </div>
 

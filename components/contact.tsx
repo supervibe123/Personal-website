@@ -33,8 +33,8 @@ export function Contact() {
             <span className="orb-label">Email</span>
           </a>
           <p className="contact-copy">
-            I’m interested in analytics, automation, and product-focused data opportunities. Reach
-            me by email or connect with me on LinkedIn.
+            I’m looking for AI solutions architect and solutions engineer roles. I want to work
+            directly with customers to understand their workflows and build AI systems around them.
           </p>
         </div>
       </div>
