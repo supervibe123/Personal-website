@@ -1,43 +1,61 @@
-import { ArrowUpRight, Mail } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { GridLens } from "@/components/grid-lens";
+import { assetPath } from "@/lib/asset-path";
 import { profile } from "@/lib/content";
+
+const ringText = `${profile.email} · Say hello · ${profile.email} · Say hello · `;
 
 export function Contact() {
   return (
-    <footer className="contact-section" id="contact">
-      <div className="container-shell contact-grid">
-        <div>
-          <p className="eyebrow">Contact</p>
-          <h2>Let’s talk about the work.</h2>
-        </div>
-        <div>
-          <p>
+    <footer id="contact">
+      <div className="section-bar">
+        <span className="label">05</span>
+        <h2 className="label">Contact</h2>
+        <span className="label">Email · LinkedIn</span>
+      </div>
+
+      <div className="contact-stage">
+        <GridLens />
+        <div className="contact-center">
+          <p aria-hidden="true" className="contact-title">
+            Let’s talk
+          </p>
+          <a aria-label={`Email ${profile.email}`} className="orb" href={`mailto:${profile.email}`}>
+            <svg aria-hidden="true" className="orb-ring" viewBox="0 0 200 200">
+              <defs>
+                <path d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" id="orb-ring-path" />
+              </defs>
+              <text>
+                <textPath href="#orb-ring-path" textLength="548">
+                  {ringText}
+                </textPath>
+              </text>
+            </svg>
+            <span className="orb-label">Email</span>
+          </a>
+          <p className="contact-copy">
             I’m interested in analytics, automation, and product-focused data opportunities. Reach
             me by email or connect with me on LinkedIn.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" variant="light">
-              <a href={`mailto:${profile.email}`}>
-                Email me <Mail aria-hidden="true" />
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="lightOutline">
-              <a
-                href={profile.linkedin}
-                rel="noreferrer"
-                target="_blank"
-              >
-                LinkedIn <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
         </div>
       </div>
-      <div className="container-shell footer-base">
-        <span>{profile.name}</span>
-        <span>{profile.location}</span>
-        <a href="#top">Back to top ↑</a>
+
+      <div className="footer-row">
+        <a aria-label="Back to top" className="footer-mark" href="#top">
+          MP
+        </a>
+        <span className="label">© 2026 {profile.name}</span>
+        <span className="label">
+          {profile.location} · {profile.coordinates}
+        </span>
+        <a className="label" href={profile.linkedin} rel="noreferrer" target="_blank">
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a className="label" download href={assetPath(profile.resume)}>
+          Résumé <span aria-hidden="true">↓</span>
+        </a>
+        <a className="label" href="#top">
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
       </div>
     </footer>
   );

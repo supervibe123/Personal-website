@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import { FileDown, Menu } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { ScrollReadout } from "@/components/scroll-readout";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   Sheet,
   SheetClose,
@@ -14,7 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { assetPath } from "@/lib/asset-path";
-import { ScrollProgress } from "@/components/scroll-progress";
+import { profile } from "@/lib/content";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -22,6 +23,14 @@ const links = [
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
+
+function LinkedInIcon() {
+  return (
+    <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-.95 1.84-1.95 3.79-1.95 4.05 0 4.8 2.53 4.8 5.82v5.63h-4v-4.99c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63v5.08h-3.9v-11Z" />
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const [activeSection, setActiveSection] = useState("");
@@ -47,60 +56,78 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <ScrollProgress />
-      <div className="container-shell flex h-18 items-center justify-between gap-6">
-        <a className="brand-mark" href="#top" aria-label="James Mills Paquin, home">
-          <span>MP</span>
-          <span className="hidden sm:inline">James Mills Paquin</span>
+      <a aria-label="James Mills Paquin, back to top" className="hdr-cell hdr-logo" href="#top">
+        MP
+      </a>
+
+      <div className="hdr-cell hdr-tag">
+        <span>Analytics, automation &amp; applied AI</span>
+        <ScrollReadout />
+      </div>
+
+      <nav aria-label="Primary navigation" className="hdr-cell hdr-nav">
+        {links.map((link) => (
+          <a
+            aria-current={activeSection === link.href ? "location" : undefined}
+            className={activeSection === link.href ? "is-active" : undefined}
+            href={link.href}
+            key={link.href}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <div className="hdr-cell hdr-icons">
+        <a aria-label="LinkedIn profile (opens in a new tab)" href={profile.linkedin} rel="noreferrer" target="_blank">
+          <LinkedInIcon />
         </a>
+        <a aria-label="Download résumé (PDF)" download href={assetPath(profile.resume)}>
+          <FileDown aria-hidden="true" strokeWidth={1.6} />
+        </a>
+      </div>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
-          {links.map((link) => (
-            <a
-              aria-current={activeSection === link.href ? "location" : undefined}
-              className={`nav-link${activeSection === link.href ? " is-active" : ""}`}
-              href={link.href}
-              key={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-          <Button asChild size="sm">
-            <a href={assetPath("/assets/James-Mills-Paquin-Resume.pdf")} download>
-              Résumé
-            </a>
-          </Button>
-        </nav>
+      <div className="hdr-cell hdr-toggle">
+        <ThemeToggle />
+      </div>
 
+      <div className="hdr-cell hdr-note">
+        <p>Based in {profile.location}.</p>
+        <p>
+          Graduating May 2027 →<a href="#contact">Say hello</a>
+        </p>
+      </div>
+
+      <div className="hdr-cell hdr-menu">
         <Sheet>
-          <SheetTrigger asChild className="md:hidden">
-            <Button aria-label="Open navigation" size="icon" variant="outline">
-              <Menu aria-hidden="true" />
-            </Button>
+          <SheetTrigger asChild>
+            <button aria-label="Open navigation" className="icon-button" type="button">
+              <Menu aria-hidden="true" strokeWidth={1.6} />
+            </button>
           </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>James Mills Paquin</SheetTitle>
+          <SheetContent className="mobile-sheet" side="right">
+            <SheetHeader className="p-0">
+              <SheetTitle className="label">James Mills Paquin</SheetTitle>
               <SheetDescription className="sr-only">
                 Navigate the portfolio or download Mills Paquin’s résumé.
               </SheetDescription>
             </SheetHeader>
-            <nav className="mt-10 flex flex-col border-t border-[var(--line)]" aria-label="Mobile navigation">
-              {links.map((link) => (
+            <nav aria-label="Mobile navigation" className="mt-8 flex flex-col border-t">
+              {links.map((link, index) => (
                 <SheetClose asChild key={link.href}>
                   <a className="mobile-nav-link" href={link.href}>
                     {link.label}
+                    <span>0{index + 1}</span>
                   </a>
                 </SheetClose>
               ))}
             </nav>
-            <SheetClose asChild>
-              <Button asChild className="mt-8 w-full">
-                <a href={assetPath("/assets/James-Mills-Paquin-Resume.pdf")} download>
-                  Download résumé
-                </a>
-              </Button>
-            </SheetClose>
+            <a className="block-link mt-6 border" download href={assetPath(profile.resume)}>
+              <span className="label">PDF</span>
+              <strong>
+                Résumé <span aria-hidden="true" className="arrow arrow-down">↓</span>
+              </strong>
+            </a>
           </SheetContent>
         </Sheet>
       </div>

@@ -1,21 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Newsreader } from "next/font/google";
+import { Big_Shoulders, Geist_Mono, Instrument_Serif } from "next/font/google";
 
 import { assetPath } from "@/lib/asset-path";
+import { themeBootScript } from "@/lib/theme";
 
 import "./globals.css";
 
-const geist = Geist({
+const display = Big_Shoulders({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-big-shoulders",
   display: "swap",
+  axes: ["opsz"],
+  // next/font has no metric overrides for this family; skip the fallback instead of warning.
+  adjustFontFallback: false,
 });
 
-const newsreader = Newsreader({
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-newsreader",
+  variable: "--font-instrument-serif",
   display: "swap",
-  style: "normal",
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
@@ -30,7 +41,7 @@ const socialCard = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2efe8",
+  themeColor: "#ff8200",
 };
 
 export const metadata: Metadata = {
@@ -67,7 +78,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${newsreader.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${serif.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

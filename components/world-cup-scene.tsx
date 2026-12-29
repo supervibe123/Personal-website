@@ -22,17 +22,17 @@ export function WorldCupScene() {
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: scope.current,
-            start: "top 78%",
-            end: "bottom 58%",
+            start: "top 80%",
+            end: "bottom 60%",
             scrub: 0.6,
           },
         });
 
         timeline
-          .fromTo("[data-dashboard]", { scale: 0.965 }, { scale: 1, ease: "none" }, 0)
+          .fromTo("[data-dashboard] picture", { scale: 0.94 }, { scale: 1, ease: "none" }, 0)
           .fromTo(
             "[data-note]",
-            { opacity: 0.35, y: 24 },
+            { opacity: 0.25, y: 28 },
             { opacity: 1, y: 0, stagger: 0.16, ease: "none" },
             0.05,
           );
@@ -45,7 +45,7 @@ export function WorldCupScene() {
 
   return (
     <div className="predictor-scene" ref={scope}>
-      <div className="predictor-image" data-dashboard>
+      <div className="predictor-image dot-grid" data-dashboard>
         <picture>
           <source
             height="1000"
@@ -62,13 +62,13 @@ export function WorldCupScene() {
           />
         </picture>
       </div>
-      <ol className="predictor-notes" aria-label="Dashboard design highlights">
+      <ol aria-label="Dashboard design highlights" className="predictor-notes">
         <li data-note>
-          <span>01</span>
+          <span className="label">01 / Workspace</span>
           <p>Match forecasts, model confidence, and scenario changes share one workspace.</p>
         </li>
         <li data-note>
-          <span>02</span>
+          <span className="label">02 / Focus</span>
           <p>A focused interface concept for comparing outcomes without losing context.</p>
         </li>
       </ol>

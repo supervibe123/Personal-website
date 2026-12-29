@@ -77,6 +77,8 @@ export const profile = {
   name: "James Mills Paquin",
   preferredName: "Mills Paquin",
   location: "Franklin, TN",
+  /** Shown beside the location; update together. */
+  coordinates: "35.92°N 86.87°W",
   email: "mills.paquin@gmail.com",
   linkedin: "https://www.linkedin.com/in/j-mills-paquin-18b337172",
   resume: "/assets/James-Mills-Paquin-Resume.pdf",

@@ -1,75 +1,107 @@
-"use client";
-
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
 
-import { Button } from "@/components/ui/button";
+import { FitText } from "@/components/fit-text";
+import { RidgelineField } from "@/components/ridgeline-field";
+import { Spark } from "@/components/spark";
+import { Ticker } from "@/components/ticker";
 import { assetPath } from "@/lib/asset-path";
 import { profile } from "@/lib/content";
 
-const HeroDataField = dynamic(
-  () => import("@/components/hero-data-field").then((module) => module.HeroDataField),
-  { ssr: false },
-);
+const tapeA = [
+  "Business analytics",
+  "SQL",
+  "Python",
+  "Power Apps",
+  "Dataverse",
+  "60,000+ records",
+  "1,000+ venues",
+  "Nightly sync",
+  "Cloudflare Workers",
+  "Claude API",
+];
+
+const tapeB = [
+  "University of Tennessee",
+  "Haslam College of Business",
+  "Class of 2027",
+  "In-major GPA 4.0",
+  profile.coordinates,
+  "Automation",
+  "Predictive modeling",
+  "Applied AI",
+];
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-  const enter = reduceMotion
-    ? {}
-    : {
-        initial: false as const,
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-      };
-
   return (
-    <section className="hero-section" id="top">
-      <HeroDataField />
-      <div className="hero-field-fallback" aria-hidden="true" />
-      <div className="container-shell hero-grid">
-        <motion.div className="hero-copy" {...enter}>
-          <p className="eyebrow">Business Analytics · University of Tennessee · May 2027</p>
-          <h1>I build practical data tools and automated workflows.</h1>
-          <p className="hero-intro">
-            I’m {profile.name}, a University of Tennessee student working across analytics,
-            automation, and application development. My experience includes Power Apps, SQL,
-            Python, API integrations, and predictive modeling.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <a href="#work">
-                View selected work <ArrowDown aria-hidden="true" />
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href={assetPath(profile.resume)} download>
-                Download résumé <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
-        </motion.div>
+    <section className="hero" id="top">
+      <div className="hero-field">
+        <RidgelineField />
+        <span className="field-tag field-tag-tl label">Fig. 01 — generative ridgeline</span>
+        <span className="field-tag field-tag-tr label">{profile.coordinates}</span>
+        <span className="field-tag field-tag-br label hidden md:block">Move the cursor to disturb the data</span>
+      </div>
 
-        <motion.figure
-          className="portrait-frame"
-          initial={false}
-          animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-        >
+      <Ticker items={tapeA} />
+
+      <h1 className="hero-title">
+        <span className="sr-only">James Mills Paquin — analytics and automation</span>
+        <span aria-hidden="true" className="hero-title-wide">
+          <FitText>
+            Analytics
+            <Spark />
+            Automation
+          </FitText>
+        </span>
+        <span aria-hidden="true" className="hero-title-stack">
+          <FitText>Analytics</FitText>
+          <FitText>Automation</FitText>
+        </span>
+      </h1>
+
+      <Ticker duration={84} items={tapeB} reverse />
+
+      <div className="hero-grid">
+        <figure className="hero-portrait">
           <Image
             alt="James Mills Paquin wearing a navy suit"
             height={1463}
             priority
-            sizes="(max-width: 48rem) 100vw, 38vw"
+            sizes="(max-width: 40rem) 100vw, 26vw"
             src={assetPath("/assets/james-mills-paquin-headshot.jpg")}
             width={951}
           />
-          <figcaption>
+          <figcaption className="label">
             <span>{profile.name}</span>
             <span>{profile.location}</span>
           </figcaption>
-        </motion.figure>
+        </figure>
+
+        <div className="hero-intro">
+          <p className="label">Business Analytics · University of Tennessee · May 2027</p>
+          <p className="hero-lede">
+            I build practical <em>data tools</em> and automated workflows.
+          </p>
+          <p className="hero-body">
+            I’m {profile.name}, a University of Tennessee student working across analytics,
+            automation, and application development. My experience includes Power Apps, SQL,
+            Python, API integrations, and predictive modeling.
+          </p>
+        </div>
+
+        <div className="hero-actions">
+          <a className="block-link" href="#work">
+            <span className="label">01 / Index</span>
+            <strong>
+              Selected work <span aria-hidden="true" className="arrow arrow-down">↓</span>
+            </strong>
+          </a>
+          <a className="block-link" download href={assetPath(profile.resume)}>
+            <span className="label">02 / PDF</span>
+            <strong>
+              Résumé <span aria-hidden="true" className="arrow arrow-out">↗</span>
+            </strong>
+          </a>
+        </div>
       </div>
     </section>
   );

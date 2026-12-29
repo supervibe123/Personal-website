@@ -11,49 +11,83 @@ const skills = [
 
 export function About() {
   return (
-    <section className="section-space" id="about">
-      <div className="container-shell about-grid">
-        <div>
-          <p className="eyebrow">Education & credentials</p>
-          <h2>University of Tennessee, Knoxville</h2>
-          <p>Haslam College of Business</p>
-          <p className="degree-copy">
-            B.S. in Business Administration · Business Analytics major · International Business collateral · Expected May 2027
+    <section id="about">
+      <div className="section-bar">
+        <span className="label">04</span>
+        <h2 className="label">Education &amp; credentials</h2>
+        <span className="label">Knoxville, TN</span>
+      </div>
+
+      <div aria-hidden="true" className="horizon">
+        <div className="horizon-floor" />
+        <div className="horizon-tags">
+          <span className="label">Fig. 03 — Horizon</span>
+          <span className="label">Haslam College of Business</span>
+        </div>
+        <p className="horizon-type">
+          <span className="small">Class of</span>
+          <span className="big">2027</span>
+        </p>
+      </div>
+
+      <div className="edu-grid cell-grid">
+        <div className="edu-school">
+          <span className="label">University</span>
+          <h3>University of Tennessee, Knoxville</h3>
+          <p>
+            Haslam College of Business · B.S. in Business Administration · Business Analytics major
+            · International Business collateral · Expected May 2027
           </p>
         </div>
-
-        <dl className="education-facts">
-          <div>
-            <dt>GPA</dt>
-            <dd>3.5 cumulative · 4.0 in-major</dd>
-          </div>
-          <div>
-            <dt>Study abroad</dt>
-            <dd>John Cabot University · Rome, Italy · Spring 2026</dd>
-          </div>
-          <div>
-            <dt>Certification</dt>
-            <dd>Bloomberg Finance Fundamentals · November 2025</dd>
-          </div>
-          <div>
-            <dt>Volunteer Impact Academy</dt>
-            <dd>Scholarship recipient since August 2023. Completed 85+ service hours, including MLK Jr. Days of Service and the Catalyst Program.</dd>
-          </div>
-          <div>
-            <dt>Pi Kappa Phi Fraternity</dt>
-            <dd>Member since August 2023. Helped organize chapter events and volunteered on community service projects.</dd>
-          </div>
-        </dl>
-
-        <div className="skills-ledger">
-          <p className="eyebrow">Technical skills</p>
-          {skills.map((skill) => (
-            <div key={skill.label}>
-              <strong>{skill.label}</strong>
-              <span>{skill.value}</span>
-            </div>
-          ))}
+        <div className="stat">
+          <span className="label">GPA · In-major</span>
+          <strong>
+            4.0<small>/4</small>
+          </strong>
         </div>
+        <div className="stat">
+          <span className="label">GPA · Cumulative</span>
+          <strong>
+            3.5<small>/4</small>
+          </strong>
+        </div>
+        <div aria-hidden="true" className="hatch" />
+        <div className="fact">
+          <span className="label">Study abroad</span>
+          <p>John Cabot University · Rome, Italy · Spring 2026</p>
+        </div>
+        <div className="fact">
+          <span className="label">Certification</span>
+          <p>Bloomberg Finance Fundamentals · November 2025</p>
+        </div>
+        <div className="fact">
+          <span className="label">Volunteer Impact Academy</span>
+          <p>
+            Scholarship recipient since August 2023. Completed 85+ service hours, including MLK Jr.
+            Days of Service and the Catalyst Program.
+          </p>
+        </div>
+        <div className="fact">
+          <span className="label">Pi Kappa Phi Fraternity</span>
+          <p>
+            Member since August 2023. Helped organize chapter events and volunteered on community
+            service projects.
+          </p>
+        </div>
+        <div aria-hidden="true" className="hatch" />
+      </div>
+
+      <p className="band">Technical skills</p>
+      <div className="skills-grid cell-grid">
+        {skills.map((skill, index) => (
+          <div key={skill.label}>
+            <span className="label">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{skill.label}</h3>
+              <p className="mt-3">{skill.value}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
